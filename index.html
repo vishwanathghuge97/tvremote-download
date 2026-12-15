@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17181A" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="TV Remote — a phone remote for your Android TV. No accounts, no cloud.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>TV Remote — your TV remote, on your phone</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #17181A;
+      --surface: #202226;
+      --surface-variant: #2B2E33;
+      --text: #E8EAED;
+      --muted: #C4C7C5;
+      --outline: #3C4043;
+      --divider: rgba(196, 199, 197, 0.2);
+      --primary: #8AB4F8;
+      --on-primary: #10131A;
+      --primary-hover: #A3C5FA;
+      --primary-container: #1F3A5F;
+      --on-primary-container: #D6E4FF;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --background: #F7F8FA;
+        --surface: #FFFFFF;
+        --surface-variant: #EDF0F4;
+        --text: #1A1C1E;
+        --muted: #43474E;
+        --outline: #74777F;
+        --divider: rgba(116, 119, 127, 0.3);
+        --primary: #1A5FB4;
+        --on-primary: #FFFFFF;
+        --primary-hover: #174F96;
+        --primary-container: #D6E4FF;
+        --on-primary-container: #0B2B52;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--background);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+
+    .page {
+      width: min(100%, 580px);
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .brand-mark {
+      display: block;
+      flex: none;
+      width: 56px;
+      height: 56px;
+    }
+
+    .wordmark {
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .hero {
+      padding-top: 32px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .lede {
+      max-width: 38ch;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 72px;
+      margin-top: 32px;
+      padding: 12px 20px;
+      border-radius: 20px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 1.375rem;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: center;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 120ms linear, transform 120ms linear;
+    }
+
+    .download svg {
+      flex: none;
+      width: 26px;
+      height: 26px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .download:hover {
+        background: var(--primary-hover);
+      }
+    }
+
+    .download:active {
+      transform: scale(0.97);
+    }
+
+    .download:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .compatibility {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 1.125rem;
+    }
+
+    .section {
+      margin-top: 48px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .steps {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      list-style: none;
+      background: var(--surface);
+      border: 1.5px solid var(--outline);
+      border-radius: 24px;
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      align-items: start;
+      gap: 16px;
+      min-height: 72px;
+      padding: 16px 20px;
+    }
+
+    .steps li + li {
+      border-top: 1px solid var(--divider);
+    }
+
+    .step-number {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .step-copy strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .step-copy p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 1.125rem;
+      line-height: 1.5;
+    }
+
+    .info-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 48px;
+      padding: 16px;
+      border-radius: 20px;
+      background: var(--surface-variant);
+      color: var(--muted);
+    }
+
+    .info-banner svg {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+    }
+
+    .info-banner p {
+      margin: 0;
+      font-size: 1.125rem;
+      line-height: 1.5;
+    }
+
+    .info-banner strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    @media (min-width: 720px) {
+      .page {
+        padding-top: 48px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .download {
+        transition: none;
+      }
+
+      .download:active {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="brand">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true">
+        <rect width="128" height="128" rx="28" fill="#202226"></rect>
+        <g transform="rotate(16 64 64)">
+          <rect x="38" y="46" width="8" height="30" rx="4" fill="#8b9bb0"></rect>
+          <rect x="42" y="16" width="44" height="96" rx="17" fill="#2B2E33" stroke="#8AB4F8" stroke-width="1.5"></rect>
+          <circle cx="64" cy="33" r="6.5" fill="#ef4444"></circle>
+          <circle cx="64" cy="63" r="14" fill="none" stroke="#C4C7C5" stroke-width="5"></circle>
+          <circle cx="64" cy="63" r="4.5" fill="#C4C7C5"></circle>
+          <rect x="50.5" y="86.5" width="9" height="9" rx="3" fill="#8AB4F8"></rect>
+          <rect x="68.5" y="86.5" width="9" height="9" rx="3" fill="#C4C7C5"></rect>
+          <rect x="50.5" y="98.5" width="9" height="9" rx="3" fill="#C4C7C5"></rect>
+          <rect x="68.5" y="98.5" width="9" height="9" rx="3" fill="#C4C7C5"></rect>
+        </g>
+      </svg>
+      <span class="wordmark">TV Remote</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <h1 id="page-title">Your TV remote, on your phone.</h1>
+        <p class="lede">
+          Control your Android TV over your own Wi-Fi. No accounts, no cloud,
+          no pairing with a server.
+        </p>
+        <a class="download" rel="noopener"
+           href="https://github.com/vishwanathghuge97/tvremote-download/releases/latest/download/tvremote.apk">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7ZM5 18v2h14v-2H5Z"></path>
+          </svg>
+          <span>Download for Android</span>
+        </a>
+        <p class="compatibility">
+          Android 10 or newer. Works with Android TV and Google TV.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="setup-title">
+        <h2 id="setup-title">Set it up</h2>
+        <!-- role="list" keeps list semantics in Safari, which drops them for
+             list-style: none. -->
+        <ol class="steps" role="list">
+          <li>
+            <span class="step-number" aria-hidden="true">1</span>
+            <div class="step-copy">
+              <strong>Download the app</strong>
+              <p>
+                Tap Download for Android. If Android asks, allow your browser
+                to install unknown apps. You can turn that off again afterwards.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">2</span>
+            <div class="step-copy">
+              <strong>Find your TV</strong>
+              <p>
+                Keep the phone on the same Wi-Fi as the TV, open TV Remote and
+                tap the search icon.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">3</span>
+            <div class="step-copy">
+              <strong>Pair once</strong>
+              <p>
+                Pick your TV, then type the 6-digit code the TV shows. After
+                that the app connects by itself.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">4</span>
+            <div class="step-copy">
+              <strong>Use it like a remote</strong>
+              <p>
+                D-pad, volume, playback, power, text entry and voice typing.
+                Even the phone's volume keys drive the TV.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <aside class="info-banner">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"></path>
+        </svg>
+        <p>
+          <strong>Already have TV Remote?</strong> Open the app and tap the
+          update icon at the top, then Check for updates. Only install
+          TV Remote from this page.
+        </p>
+      </aside>
+
+    </main>
+  </div>
+</body>
+</html>
