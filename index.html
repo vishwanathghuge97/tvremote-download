@@ -8,9 +8,9 @@
   <meta name="color-scheme" content="dark light">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="TV Remote — a phone remote for your Android TV. No accounts, no cloud.">
+  <meta name="description" content="TV Remote — a phone and Linux desktop remote for your Android TV. No accounts, no cloud.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>TV Remote — your TV remote, on your phone</title>
+  <title>TV Remote — your TV remote, on your phone and laptop</title>
   <style>
     :root {
       color-scheme: dark;
@@ -148,6 +148,19 @@
       }
     }
 
+    .download.secondary {
+      margin-top: 12px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--outline);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .download.secondary:hover {
+        background: var(--surface-variant);
+      }
+    }
+
     .download:active {
       transform: scale(0.97);
     }
@@ -196,6 +209,40 @@
 
     .steps li + li {
       border-top: 1px solid var(--divider);
+    }
+
+    .panel {
+      padding: 20px;
+      background: var(--surface);
+      border: 1.5px solid var(--outline);
+      border-radius: 24px;
+    }
+
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .panel p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .panel pre {
+      margin: 16px 0 0;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface-variant);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .panel pre + p {
+      margin-top: 16px;
     }
 
     .step-number {
@@ -298,10 +345,10 @@
 
     <main>
       <section class="hero" aria-labelledby="page-title">
-        <h1 id="page-title">Your TV remote, on your phone.</h1>
+        <h1 id="page-title">Your TV remote, on your phone and laptop.</h1>
         <p class="lede">
-          Control your Android TV over your own Wi-Fi. No accounts, no cloud,
-          no pairing with a server.
+          Control your Android TV from your phone or Linux laptop over your own
+          Wi-Fi. No accounts, no cloud, no pairing with a server.
         </p>
         <a class="download" rel="noopener"
            href="https://github.com/vishwanathghuge97/tvremote-download/releases/latest/download/tvremote.apk">
@@ -313,10 +360,20 @@
         <p class="compatibility">
           Android 10 or newer. Works with Android TV and Google TV.
         </p>
+        <a class="download secondary" rel="noopener"
+           href="https://github.com/vishwanathghuge97/tvremote-download/releases/download/v0.2.2/tvremote-0.2.2-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7ZM5 18v2h14v-2H5Z"></path>
+          </svg>
+          <span>Download for Linux</span>
+        </a>
+        <p class="compatibility">
+          Linux x86_64, Python 3.10 or newer.
+        </p>
       </section>
 
       <section class="section" aria-labelledby="setup-title">
-        <h2 id="setup-title">Set it up</h2>
+        <h2 id="setup-title">Set it up on Android</h2>
         <!-- role="list" keeps list semantics in Safari, which drops them for
              list-style: none. -->
         <ol class="steps" role="list">
@@ -363,13 +420,31 @@
         </ol>
       </section>
 
+      <section class="section" aria-labelledby="linux-title">
+        <h2 id="linux-title">On Linux</h2>
+        <div class="panel">
+          <p>
+            Install the downloaded wheel with <strong>uv</strong>; it creates
+            the <code>tvremote</code> command:
+          </p>
+          <pre><code>uv tool install ~/Downloads/tvremote-0.2.2-*.whl
+tvremote</code></pre>
+          <p>
+            Needs Python 3.10+, Qt 6 and a Secret Service keyring such as GNOME
+            Keyring. Mirroring and voice typing also need <code>adb</code> and
+            <code>ffmpeg</code>. To update the Linux app, download the newest
+            wheel from this page and install it the same way.
+          </p>
+        </div>
+      </section>
+
       <aside class="info-banner">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"></path>
         </svg>
         <p>
-          <strong>Already have TV Remote?</strong> Open the app and tap the
-          update icon at the top, then Check for updates. Only install
+          <strong>Already have TV Remote on Android?</strong> Open the app and
+          tap the update icon at the top, then Check for updates. Only install
           TV Remote from this page.
         </p>
       </aside>
